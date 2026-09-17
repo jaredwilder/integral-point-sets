@@ -1,74 +1,69 @@
-# integral-point-sets
+# Integral point sets in general position
 
-**A new lower bound: every integral octagon in general position has diameter greater than 30000.**
+## `d(2,8) > 30000`
 
-Author: Jared Wilder. First public timestamp: 2026-09-10. Papers dated 2026-07-24 and 2026-07-25.
+An integral point set in general position is a finite planar point set with all pairwise distances integral, no three points collinear, and no four concyclic. Let `d(2,n)` be the minimum possible diameter of such a set on `n` points.
 
-## There is a compile-ready preprint in this repository
+This repository proves
 
-`papers/integral-heptagon-maximality.tex` is a complete `amsart` paper containing this theorem,
-its proof, and the maximality proposition it rests on. It builds with no external dependencies:
+\[
+\boxed{d(2,8)>30000}.
+\]
 
+The previous hereditary lower bound was
+
+\[
+d(2,8)\ge d(2,7)=22270.
+\]
+
+## Proof
+
+Kreisel and Kurz determined `d(2,7)=22270` and showed that the minimizing seven-point configuration `H1` is the unique integral heptagon in general position of diameter at most 30000.
+
+The new computation proves that `H1` is **maximal**: the only points in the plane at integral distance from all seven vertices of `H1` are the seven existing vertices themselves.
+
+Combining uniqueness below diameter 30000 with maximality gives the octagon bound immediately.
+
+The maximality search is finite without imposing an arbitrary height cutoff. Triangle inequalities confine the trilateration parameters to a finite grid independent of the candidate point's vertical position.
+
+All load-bearing computation is deterministic and uses exact integer arithmetic.
+
+## Paper
+
+[`papers/integral-heptagon-maximality.tex`](papers/integral-heptagon-maximality.tex) is a compile-ready `amsart` manuscript containing the theorem, proof, maximality proposition, and numerical receipts.
+
+```bash
+pdflatex integral-heptagon-maximality.tex
+pdflatex integral-heptagon-maximality.tex
 ```
-pdflatex integral-heptagon-maximality.tex    # run twice, for references
-```
 
-Every numerical value in it is reproduced from the receipts in its own Section 7. None was typed
-by hand. It has **not** been submitted anywhere.
+The manuscript has not been submitted.
 
-## The result
+## Additional results in the repository
 
-An *integral point set in general position* is a finite planar point set with all pairwise
-distances integral, no three points collinear, no four concyclic. Write d(2,n) for the minimum
-diameter of such a set on n points.
-
-Kreisel and Kurz (2008) settled a question of Erdos by exhibiting the first n = 7 examples,
-determined d(2,7) = 22270, and showed the minimizing heptagon H1 is the **unique** integral
-heptagon in general position of diameter at most 30000. Whether an 8-point set exists is open.
-
-> **Theorem. d(2,8) > 30000.**
-
-**The previously available bound was the hereditary one, d(2,8) >= d(2,7) = 22270.**
-
-## How it is proved
-
-Kreisel-Kurz's uniqueness range, combined with a new exhaustive computation showing **H1 is
-maximal**: the only points of the plane at integral distance from all seven vertices of H1 are the
-seven vertices themselves.
-
-The maximality computation **requires no height bound.** The triangle inequality confines the
-relevant parameters to a finite grid independent of how far the candidate point lies. That is what
-makes the search finite and therefore a proof rather than a scan. `papers/INTEGRAL-DISTANCE-FP-GENERAL-POSITION-NOTE-2026-07-24.md`
-develops that height-bound-free method separately, making Erdos-Anning finiteness effective by
-trilateration.
-
-All computation is deterministic and exact-integer.
-
-## Everything else in here
-
-| paper | content |
+| work | result |
 |---|---|
-| `INTEGRAL-OCTAGON-DIAMETER-LOWER-BOUND` | the theorem above |
-| `INTEGRAL-HEPTAGON-MAXIMALITY` | the maximality proof for H1, plus a .tex version |
-| `CERTIFIED-ENUMERATION-INTEGRAL-GENERAL-POSITION` | **394 impossibility certificates**, and the minimum diameters d(2,4) = 8, d(2,5) = 73, d(2,6) = 174 with exact rational witnesses |
-| `INTEGRAL-POINT-SETS-EXACT-SEED-MAXIMA` | exhaustive negative sweeps over 508 characteristic-2002 triangles and 19 new characteristics 101 <= c <= 130, maximum clique sizes exact, best being a 5-point set of diameter 669 at c = 102 |
-| `INTEGRAL-DISTANCE-FP-GENERAL-POSITION-NOTE` | the height-bound-free extension method |
-| `EG1066-CERTIFIED-BARRIERS` | seven Lean 4 theorems on Erdos problem #1066, including a mod-3 coloring of the unit triangular lattice and a refutation of the Moser spindle configuration, axioms `{propext, Classical.choice, Quot.sound}` |
+| `INTEGRAL-OCTAGON-DIAMETER-LOWER-BOUND` | `d(2,8)>30000` |
+| `INTEGRAL-HEPTAGON-MAXIMALITY` | exact maximality of the unique small-diameter heptagon `H1` |
+| `CERTIFIED-ENUMERATION-INTEGRAL-GENERAL-POSITION` | 394 impossibility certificates; exact `d(2,4)=8`, `d(2,5)=73`, `d(2,6)=174` |
+| `INTEGRAL-POINT-SETS-EXACT-SEED-MAXIMA` | exact finite clique searches over characteristic-based seed families |
+| `INTEGRAL-DISTANCE-FP-GENERAL-POSITION-NOTE` | finite trilateration method without a height bound |
+| `EG1066-CERTIFIED-BARRIERS` | seven Lean theorems related to Erdős #1066 |
 
-## What to check first if you doubt it
+The seed search over 508 characteristic-2002 triangles and 19 additional characteristics includes exact negative results as well as positive configurations; the best new seed in that finite scan is a five-point set of diameter 669 at characteristic 102.
 
-The maximality claim is a finite exhaustive computation. It either covered the parameter grid or
-it did not, and the papers state the grid and the argument that it is finite without a height
-bound. That is the load-bearing step, and it is the one to attack.
+## Formal material
 
-The negative sweeps are published with the positives. 394 of the certificates in the enumeration
-paper certify that something does **not** exist.
+The Erdős #1066 side package includes seven Lean 4 theorems, among them a mod-3 coloring of the unit triangular lattice and a formal refutation of the Moser-spindle configuration used in that route. Their recorded axiom footprint is
 
-## Related
+```text
+{propext, Classical.choice, Quot.sound}.
+```
 
-github.com/jaredwilder/lean-contributions carries the first Lean formalization of Erdos #1066
-itself. github.com/jaredwilder/open-math-frontier carries 9,926 open targets including this family.
+The broader #1066 formalization is in [`lean-contributions`](https://github.com/jaredwilder/lean-contributions) and [`erdos1066-unit-distance`](https://github.com/jaredwilder/erdos1066-unit-distance).
 
-## License
+## Reproducibility
 
-Apache-2.0.
+The papers state the finite parameter ranges and reference the exact computation receipts used for every numerical claim. The theorem depends on the exhaustive maximality calculation for `H1`, not on heuristic geometric search.
+
+Author: Jared Wilder. License: Apache-2.0.
