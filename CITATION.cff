@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository or its computations, please cite it using the metadata below."
+type: software
+title: "Integral point sets in general position"
+authors:
+  - family-names: "Wilder"
+    given-names: "Jared"
+repository-code: "https://github.com/jaredwilder/integral-point-sets"
+license: "Apache-2.0"
