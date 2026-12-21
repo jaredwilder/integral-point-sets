@@ -1,3 +1,7 @@
+> **Updated version (Jared Wilder, 21 December 2026):** [Wilder-Kreisel-Kurz-heptagons.pdf](Wilder-Kreisel-Kurz-heptagons.pdf).
+> It adds the exact list of points at whole distance from six of the seven, and credits the search method to Anning and
+> Erdős (1945) and to Antonov and Kurz (2008). The July draft below is kept as first written.
+
 # A height-bound-free method for extending integral point sets, with two applications
 
 **J. Wilder** — draft 2026-07-25
