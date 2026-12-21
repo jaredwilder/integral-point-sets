@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dgp}{\dot{d}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rt}{\sqrt{2002}}
+
+\title[Maximality of the Kreisel--Kurz heptagons]{Maximality of the Kreisel--Kurz integral heptagons\\ and a bound for integral octagons}
+\author{Jared Wilder}
+\email{jared@jaredwilder.com}
+\date{December 2026}
+\subjclass[2020]{Primary 52C10; Secondary 52C35, 11D09, 52-04}
+\keywords{integral distances, integral point sets, general position, maximality, exhaustive search}
+
+\begin{document}
+
+\begin{abstract}
+Kreisel and Kurz found two sets of seven points in the plane with pairwise integral distances, no three
+points on a line and no four on a circle. Their diameters are $22270$ and $66810$. We prove that both sets
+are maximal: no further point of the plane, at any distance, has integral distance to all seven points.
+The points with integral distance to exactly six of the seven are few: there are three for the first set and four for
+the second. Each of them is the common point of three lines through disjoint pairs of the six points. Kreisel and Kurz also showed that the first
+set is the only one of its kind with diameter at most $30000$. It follows that eight points in the plane
+with pairwise integral distances, no three on a line and no four on a circle, must have diameter greater
+than $30000$. The proof is an exact computer search over a finite set that comes from the classical
+argument of Anning and Erd\H{o}s, in the algorithmic form given by Antonov and Kurz.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+An \emph{integral point set} is a set of points in the plane whose pairwise distances are all integers. It
+is in \emph{general position} if no three of its points lie on a line and no four lie on a circle. Its
+\emph{diameter} is its largest distance. Let $\dgp(2,n)$ be the smallest diameter of an integral point set
+of $n$ points in general position, if one exists. Erd\H{o}s asked for which $n$ such sets exist; this is
+Problem~213 in Bloom's collection~\cite{Bloom}.
+
+The values $\dgp(2,n)=1,8,73,174$ for $n=3,4,5,6$ were known before 2007. Kreisel and Kurz~\cite{KK08} then
+found the first two examples with seven points. We call them $H_1$, of diameter $22270$, and $H_2$, of
+diameter $66810$. Their search up to diameter $30000$ was exhaustive, and gave two facts that we use:
+\begin{equation}\label{eq:kk}
+\begin{gathered}
+\dgp(2,7)=22270,\text{ and $H_1$ is the only integral heptagon}\\
+\text{in general position of diameter at most $30000$.}
+\end{gathered}
+\end{equation}
+More than $1000$ further examples with integral coordinates were found later by Kurz, Noll, Rathbun and
+Simmons~\cite{KNRS}. No example with eight points is known.
+
+We call an integral point set $S$ \emph{maximal} if no point outside $S$ has integral distance to every
+point of $S$.
+
+\begin{theorem}\label{thm:max}
+The heptagons $H_1$ and $H_2$ are maximal.
+\end{theorem}
+
+The new point is not required to respect general position, and there is no bound on how far away it may be.
+The computation gives more.
+
+\begin{theorem}\label{thm:six}
+\begin{enumerate}
+\item[(a)] Exactly three points of the plane have integral distance to exactly six points of $H_1$.
+\item[(b)] Exactly four points of the plane have integral distance to exactly six points of $H_2$.
+\item[(c)] Let $X$ be one of these seven points, which are listed in Table~\ref{tab:near}. The six points at integral distance from $X$ can
+be divided into three pairs such that the three lines through the pairs all pass through $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:oct}
+Every integral point set of eight points in general position has diameter greater than $30000$. That is,
+$\dgp(2,8)>30000$. Moreover, such a set cannot contain six points of $H_1$ or six points of $H_2$, whatever its diameter.
+\end{corollary}
+
+The bound that follows directly from \eqref{eq:kk} is $\dgp(2,8)\ge\dgp(2,7)=22270$.
+
+\subsection*{Relation to earlier work}
+The search method is not new. Anning and Erd\H{o}s~\cite{AE45} proved that an infinite integral point set lies
+on a line, by noting that the difference of the distances from a point $X$ to two points $P,Q$ of the set is an
+integer of absolute value at most $\abs{PQ}$. Antonov and Kurz~\cite{AK08} turned this into an algorithm that
+decides whether an integral point set in $\Z^2$ is maximal. The heptagons $H_1$ and $H_2$ do not have integral
+coordinates, but only small changes are needed. What we add is the computation for $H_1$ and $H_2$, and its
+consequence for octagons. A search that excludes an eighth point for $H_1$ when all seven new distances are at
+most $96000$ was published in August 2026~\cite{EPD}. We know of no earlier statement of
+Theorem~\ref{thm:max}, Theorem~\ref{thm:six} or Corollary~\ref{cor:oct}.
+
+\section{The two heptagons}
+
+The distance matrices of $H_1$ and $H_2$, with points numbered $P_0,\dots,P_6$ as in~\cite{KK08}, are
+{\footnotesize\setlength{\arraycolsep}{2.6pt}
+\[
+\begin{pmatrix}
+0&22270&22098&16637&9248&8908&8636\\
+22270&0&21488&11397&15138&20698&13746\\
+22098&21488&0&10795&14450&13430&20066\\
+16637&11397&10795&0&7395&11135&11049\\
+9248&15138&14450&7395&0&5780&5916\\
+8908&20698&13430&11135&5780&0&10744\\
+8636&13746&20066&11049&5916&10744&0
+\end{pmatrix},\ 
+\begin{pmatrix}
+0&66810&66555&66294&49928&41238&40290\\
+66810&0&32385&64464&32258&25908&52020\\
+66555&32385&0&34191&16637&33147&33405\\
+66294&64464&34191&0&34322&53244&26724\\
+49928&32258&16637&34322&0&20066&20698\\
+41238&25908&33147&53244&20066&0&32232\\
+40290&52020&33405&26724&20698&32232&0
+\end{pmatrix}.
+\]}
+Table~\ref{tab:coords} gives coordinates. Every point has the form $(x,z\rt)$ with $x,z\in\Q$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+ & \multicolumn{2}{c}{$H_1$} & \multicolumn{2}{c}{$H_2$}\\
+ & $x$ & $z$ & $x$ & $z$\\
+\midrule
+$P_0$ & $0$ & $0$ & $0$ & $0$\\
+$P_1$ & $22270$ & $0$ & $66810$ & $0$\\
+$P_2$ & $26127018/2227$ & $932064/2227$ & $7690545/131$ & $91800/131$\\
+$P_3$ & $245363/17$ & $3144/17$ & $78381054/2227$ & $2796192/2227$\\
+$P_4$ & $17615968/2227$ & $238464/2227$ & $98596712/2227$ & $1148736/2227$\\
+$P_5$ & $56068/17$ & $3144/17$ & $91548738/2227$ & $162504/2227$\\
+$P_6$ & $19079044/2227$ & $-54168/2227$ & $3314490/131$ & $91800/131$\\
+\bottomrule
+\end{tabular}
+\caption{The points $(x,z\rt)$ of the two heptagons.}\label{tab:coords}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.37]
+\coordinate (P0) at (0,0);
+\coordinate (P1) at (22.270,0);
+\coordinate (P2) at (11.732,18.726);
+\coordinate (P3) at (14.433,8.275);
+\coordinate (P4) at (7.910,4.791);
+\coordinate (P5) at (3.298,8.275);
+\coordinate (P6) at (8.567,-1.088);
+\foreach \i in {0,...,6} \foreach \j in {\i,...,6} \draw[black!35,thin] (P\i)--(P\j);
+\foreach \i in {0,...,6} \fill (P\i) circle (4.5pt);
+\node[left] at (P0) {$P_0$};
+\node[right] at (P1) {$P_1$};
+\node[above] at (P2) {$P_2$};
+\node[right] at (P3) {$P_3$};
+\node[above right] at (P4) {$P_4$};
+\node[left] at (P5) {$P_5$};
+\node[below] at (P6) {$P_6$};
+\end{tikzpicture}
+\caption{The heptagon $H_1$. All $21$ distances are integers.}
+\end{figure}
+
+\section{The finite search}
+
+Let $P,Q,R$ be three points that are not on a line and have pairwise integral distances. Put
+\[
+d_1=\abs{PQ},\qquad d_2=\abs{PR},\qquad u=d_1^2+d_2^2-\abs{QR}^2,\qquad K=4d_1^2d_2^2-u^2 .
+\]
+Here $K$ is $16$ times the squared area of the triangle, so $K>0$. Let $X$ be a point with integral distances to
+$P$, $Q$ and $R$, and put
+\[
+r=\abs{XP},\qquad k_1=\abs{XP}-\abs{XQ},\qquad k_2=\abs{XP}-\abs{XR}.
+\]
+Then $r,k_1,k_2$ are integers, and the triangle inequality gives
+\begin{equation}\label{eq:range}
+\abs{k_1}\le d_1,\qquad \abs{k_2}\le d_2 .
+\end{equation}
+This range does not depend on $X$. There are $(2d_1+1)(2d_2+1)$ pairs $(k_1,k_2)$, which we call \emph{cells}.
+
+\begin{lemma}\label{lem:cell}
+Each cell contains at most two points $X$. For such a point, $r$ is a root of
+\begin{equation}\label{eq:quad}
+A_2r^2+2A_1r+A_0=0,
+\end{equation}
+where, with $a=d_1^2-k_1^2$, $b=2k_1$, $c=2d_1^2(d_2^2-k_2^2)-ua$ and $g=4d_1^2k_2-ub$,
+\[
+A_2=K(b^2-4d_1^2)+g^2,\qquad A_1=Kab+cg,\qquad A_0=Ka^2+c^2 .
+\]
+The three coefficients are never all zero, and $r$ determines $X$.
+\end{lemma}
+
+\begin{proof}
+Take $P$ as the origin and $Q=(d_1,0)$. Then $R=(u,\sqrt K)/(2d_1)$, up to reflection. Let $X=(x,y)$. From
+$\abs{X-Q}^2=(r-k_1)^2$ and $\abs{X-R}^2=(r-k_2)^2$, together with $\abs X^2=r^2$, we get
+\[
+2d_1x=a+br,\qquad 2\,(X\cdot R)=d_2^2-k_2^2+2k_2r .
+\]
+These are linear in $x$ and $y$. Solving for $y$ gives $2d_1\sqrt K\,y=c+gr$. So $r$ determines $X$.
+Substituting in $x^2+y^2=r^2$ and multiplying by $4d_1^2K$ gives \eqref{eq:quad}.
+
+Suppose that $A_0=0$. Since $K>0$, we get $a=0$ and $c=0$. Hence $k_1=\pm d_1$, and then $k_2=\pm d_2$. Now
+$b^2=4d_1^2$, so $A_2=g^2$. If also $g=0$, then $2d_1^2k_2=uk_1$, so $\abs u=2d_1d_2$ and $K=0$, which is a
+contradiction. So the coefficients are not all zero, and \eqref{eq:quad} has at most two roots.
+\end{proof}
+
+If $P$, $Q$, $R$ have the form $(x,z\rt)$ with $x,z\in\Q$, then the same holds for $X$, because $X$ solves a linear
+system of the same kind. So every step can be done in exact rational arithmetic.
+
+\subsection*{The sieve}
+If \eqref{eq:quad} has an integral root, then $\Delta=A_1^2-A_2A_0=(A_2r+A_1)^2$ is a perfect square. This lets
+us reject most cells quickly. We compute $\Delta$ modulo $64$, modulo $9$, and modulo the primes
+\[
+5,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,
+\]
+and reject the cell if some residue is not a square. No cell that contains a solution is rejected. Cells with
+$A_2=0$ are always kept. For each cell that is kept we compute the rational roots of \eqref{eq:quad} exactly, keep
+the integral roots $r$ with $r\ge\max(0,k_1,k_2)$, compute $X$, and test which of its distances to the seven points
+are integers.
+
+\section{Proof of the theorems}
+
+\begin{proof}[Proof of Theorems~\ref{thm:max} and~\ref{thm:six}]
+Let $X\notin H$ have integral distance to at least six points of $H$. If a list of triples has the property that any six
+points of $H$ contain one of the triples, then $X$ appears in the search of Section~3 for some triple in the list.
+
+For $H_2$ we used the four triples in Table~\ref{tab:runs}. The triple $\{P_2,P_4,P_5\}$ covers the sets of six points that
+omit $P_0$, $P_1$, $P_3$ or $P_6$. The other three cover the sets that omit $P_2$, $P_5$ and $P_4$. For $H_1$ we used all $35$ triples.
+
+For each point $X$ found, we computed exactly which of its distances to $P_0,\dots,P_6$ are integers. Table~\ref{tab:count}
+gives the result. No point outside $H_1$ or $H_2$ has seven integral distances to that heptagon. Exactly three points have six
+integral distances to $H_1$, and exactly four have six to $H_2$. This proves Theorem~\ref{thm:max} and parts (a) and (b) of
+Theorem~\ref{thm:six}. Part (c) is checked directly from the coordinates; the pairs are given in Table~\ref{tab:near}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrr}
+\toprule
+ & base triple $P;Q,R$ & cells & points found\\
+\midrule
+$H_1$ & $P_{4};\ P_{5},P_{6}$ & $136{,}801{,}313$ & $325$\\
+$H_1$ & $P_{0};\ P_{5},P_{6}$ & $307{,}753{,}041$ & $113$\\
+$H_2$ & $P_{4};\ P_{2},P_{5}$ & $1{,}335{,}425{,}575$ & $77$\\
+$H_2$ & $P_{4};\ P_{5},P_{6}$ & $1{,}661{,}385{,}801$ & $120$\\
+$H_2$ & $P_{4};\ P_{2},P_{6}$ & $1{,}377{,}485{,}175$ & $91$\\
+$H_2$ & $P_{5};\ P_{1},P_{6}$ & $3{,}340{,}382{,}905$ & $518$\\
+\bottomrule
+\end{tabular}
+\caption{Searches. The last column counts all points with integral distance to the three base points, including those of
+the heptagon. Two of the $35$ triples used for $H_1$ are shown; all $35$ together have $18{,}287{,}572{,}175$ cells.}\label{tab:runs}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+integral distances & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$H_1$, all triples & $5{,}939$ & $83$ & $0$ & $3$ & $0$\\
+$H_2$, four triples & $693$ & $59$ & $1$ & $4$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Points outside the heptagon that were found, by the number of points of the heptagon at integral distance. For
+$H_2$ the columns 3 to 5 count only points seen by the four triples.}\label{tab:count}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrcl}
+\toprule
+ & $x$ & $z$ & omitted & lines through the point\\
+\midrule
+$H_1$ & $112136/17$ & $6288/17$ & $P_2$ & $P_0P_5$, $P_1P_3$, $P_4P_6$\\
+$H_1$ & $38158088/2227$ & $-108336/2227$ & $P_1$ & $P_0P_6$, $P_2P_3$, $P_4P_5$\\
+$H_1$ & $-11437202/2227$ & $-108336/2227$ & $P_0$ & $P_1P_6$, $P_2P_5$, $P_3P_4$\\
+$H_2$ & $6628980/131$ & $183600/131$ & $P_3$ & $P_0P_6$, $P_1P_2$, $P_4P_5$\\
+$H_2$ & $183097476/2227$ & $325008/2227$ & $P_1$ & $P_0P_5$, $P_2P_3$, $P_4P_6$\\
+$H_2$ & $34311606/2227$ & $325008/2227$ & $P_0$ & $P_1P_5$, $P_2P_4$, $P_3P_6$\\
+$H_2$ & $5127030/131$ & $61200/131$ & $P_4$ & $P_0P_2$, $P_1P_6$, $P_3P_5$\\
+\bottomrule
+\end{tabular}
+\caption{The points $(x,z\rt)$ with integral distance to exactly six points of $H_1$ or $H_2$, the point of the heptagon that is
+omitted, and the three lines.}\label{tab:near}
+\end{table}
+
+\subsection*{Checks on the computation}
+The result does not depend on a single program. The maximality of $H_1$ and $H_2$ was first computed in July 2026 by a
+program that uses exact integers in every cell, and was confirmed then by a second program that
+starts from the coordinates. The programs described here were written in December 2026 from the two distance matrices only.
+All of them agree. In addition, the following tests were passed.
+\begin{enumerate}
+\item All seven points of each heptagon were found by the search.
+\item If a point has integral distance to all three points of a triple that was used, then it must appear in the search
+for that triple. This held for every point and every triple. For $H_1$ it compares $35$ separate searches.
+\item For every point found, the three distances to the base triple were recomputed from its coordinates.
+\end{enumerate}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:oct}]
+Let $O$ be an integral point set of eight points in general position. Suppose that its diameter is at most $30000$. Remove
+one point. The remaining seven points form an integral heptagon in general position of diameter at most $30000$, so
+by~\eqref{eq:kk} they form a copy of $H_1$. The removed point has integral distance to all of them, which
+contradicts Theorem~\ref{thm:max}. Now suppose that $O$ contains six points of $H_1$ or of $H_2$. At least one of
+the other two points of $O$ is not in that heptagon, because the heptagon has only seven points. This point has integral distance
+to the six points, but not to all seven, by Theorem~\ref{thm:max}. By Theorem~\ref{thm:six}(c) it lies on a line with two of the six points,
+so $O$ is not in general position.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{thm:max} and~\ref{thm:six} do not use~\eqref{eq:kk}. The bound $\dgp(2,8)>30000$ does, and an exhaustive
+search for heptagons beyond diameter $30000$, together with a maximality test for each one found, would improve it.
+The cost of the test depends on the two short sides of the base triple and not on the diameter.
+\end{remark}
+
+\section*{Code and data}
+The programs and their output are available at the following address.
+\begin{center}
+\url{https://github.com/jaredwilder/integral-point-sets}
+\end{center} The result for $H_1$ and $H_2$ was first obtained in July
+2026 and was made public there in September 2026.
+
+\section*{Use of AI tools}
+Generative AI tools, including Claude (Anthropic), were used to write the programs, to check the computations and the
+literature, and to help draft the text. The author directed the work and takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{AE45}
+N.~H. Anning and P.~Erd\H{o}s,
+\emph{Integral distances},
+Bull. Amer. Math. Soc. \textbf{51} (1945), 598--600.
+
+\bibitem{AK08}
+A.~R. Antonov and S.~Kurz,
+\emph{Maximal integral point sets over $\mathbb{Z}^2$},
+Int. J. Comput. Math. \textbf{87} (2010), no.~12, 2653--2676.
+
+\bibitem{Bloom}
+T.~F. Bloom,
+\emph{Erd\H{o}s Problem \#213},
+\url{https://www.erdosproblems.com/213}, accessed 21 December 2026.
+
+\bibitem{EPD}
+Erd\H{o}s Problem a Day,
+\emph{\#213: no 96,000-bounded extension of the known heptagon}, 11 August 2026,
+\url{https://erdosproblemaday.com/day/213-fixed-heptagon-nonextension-96000}.
+
+\bibitem{KK08}
+T.~Kreisel and S.~Kurz,
+\emph{There are integral heptagons, no three points on a line, no four on a circle},
+Discrete Comput. Geom. \textbf{39} (2008), 786--790.
+
+\bibitem{KNRS}
+S.~Kurz, L.~C. Noll, R.~Rathbun and C.~Simmons,
+\emph{Constructing 7-clusters},
+Serdica J. Comput. \textbf{8} (2014), 47--70.
+
+\end{thebibliography}
+
+\end{document}
